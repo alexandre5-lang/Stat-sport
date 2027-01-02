@@ -408,9 +408,9 @@
         </div>
       </section>
       <section style="border-color:#0a6b3d">
-        <h2><img class="champ" src="https://fr.wikipedia.org/wiki/Ligue_nationale_de_basket-ball_(France)#/media/Fichier:Logo_LNB_2024.svg" alt="Betclic Élite"><span class="j">14e journée</span></h2>
+        <h2><img class="champ" src="https://fr.wikipedia.org/wiki/Special:FilePath/Logo_LNB_2024.svg" alt="Betclic Élite"><span class="j">14e journée</span></h2>
         <h3>Dernier match</h3>
-        <p class="d">Dimanche 27 décembre 2026</p>
+        <p class="d">Dimanche 27 décembre 2026, 16h00</p>
         <div class="m last">
           <div class="t"><span class="l"><b>BCM</b><img src="https://cdn.bebasket.fr/resources/images/team/gravelines-1f0a4449-7235-6088-909f-3d01292fbf0e.png" alt="" onerror="this.remove()"></span>Gravelines</div><strong>89 – 68</strong>
           <div class="t"><span class="l"><b>EBPLO</b><img src="https://fr.wikipedia.org/wiki/Special:FilePath/Logo_%C3%89lan_b%C3%A9arnais_Pau-Lacq-Orthez_-_2024.svg" alt="" onerror="this.remove()"></span>Pau-Lacq-Orthez</div>
@@ -441,7 +441,7 @@
           </table>
         </div>
         <h3>Prochain match</h3>
-        <p class="d">Samedi 9 janvier 2027 (18h30 ou 20h00 selon les sources)</p>
+        <p class="d">Samedi 9 janvier 2027, 18h30</p>
         <div class="m">
           <div class="t"><span class="l"><b>EBPLO</b><img src="https://fr.wikipedia.org/wiki/Special:FilePath/Logo_%C3%89lan_b%C3%A9arnais_Pau-Lacq-Orthez_-_2024.svg" alt="" onerror="this.remove()"></span>Pau-Lacq-Orthez</div><strong>VS</strong>
           <div class="t"><span class="l"><b>JL</b><img src="https://cdn.bebasket.fr/resources/images/team/logo-team-jl-bourg-en-bresse-france-basketball-1ee78913-7530-6e4a-8739-0f3936bcca03.jpg" alt="" onerror="this.remove()"></span>Bourg-en-Bresse</div>
@@ -606,7 +606,7 @@
           </table>
         </div>
         <h3>Prochain match</h3>
-        <p class="d">Mercredi 30 décembre 2026, 02h00 (heure de Paris)</p>
+        <p class="d">Mercredi 30 décembre 2026, 02h00</p>
         <div class="m">
           <div class="t"><span class="l"><b>MEM</b><img src="https://a.espncdn.com/i/teamlogos/nba/500/mem.png" alt="" onerror="this.remove()"></span>Memphis Grizzlies</div><strong>VS</strong>
           <div class="t"><span class="l"><b>SAS</b><img src="https://a.espncdn.com/i/teamlogos/nba/500/sa.png" alt="" onerror="this.remove()"></span>San Antonio Spurs</div>
@@ -885,11 +885,11 @@
             ['quentin', 'e30613', 'saint-quentin', '1ee7892d-7074-613a-96c8-9b189f86a38e'],
             ['nancy', 'c8102e', 'sluc-nancy', '1ee7890e-ba04-629c-a85c-5b9d372653bc'],
             ['chalon', 'c8102e', 'elan-chalon', '1ee7890c-2d05-60a0-924e-d70f377c8503'],
-            ['bourg', 'b5121b', 'jl-bourg-en-bresse', '1ee78913-7530-6e4a-8739-0f3936bcca03'],
+            ['\\bbourg', 'b5121b', 'jl-bourg-en-bresse', '1ee78913-7530-6e4a-8739-0f3936bcca03'],
             ['cholet', 'd50032', 'cholet', '1ee788fb-4810-6cc0-b104-b5c418eac3c9']
           ].map(([r, c, n, h]) => [RegExp(r, 'i'), '#' + c, lt(n, h)])
         ],
-        list('antonio,8a8d8f,sa;lakers,552583,lal;houston,ce1141,hou;minnesota,0c2340,min;memphis,5d76a9,mem;dallas,00538c,dal;denver,0e2240,den;oklahoma,007ac1,okc;portland,e03a3e,por;phoenix,e56020,phx;golden,1d428a,gs;utah,4b2e83,utah;orleans,0c2340,no;clippers,c8102e,lac;sacramento,5a2d81,sac;atlanta,e03a3e,atl', nb)
+        list('antonio,8a8d8f,sa;lakers,552583,lal;houston,ce1141,hou;minnesota,0c2340,min;memphis,5d76a9,mem;dallas,00538c,dal;denver,0e2240,den;oklahoma,007ac1,okc;portland,e03a3e,por;phoenix,e56020,phx;golden,1d428a,gs;utah,4b2e83,utah;orleans,0c2340,no;clippers,c8102e,lac;sacramento,5a2d81,sac;atlanta,e03a3e,atl;boston,007a33,bos;cleveland,860038,cle;new york,006bb6,ny;orlando,0077c0,orl;milwaukee,00471b,mil;brooklyn,444444,bkn;washington,002b5c,wsh;miami,98002e,mia;charlotte,00788c,cha;detroit,c8102e,det;indiana,002d62,ind;philadelphi,006bb6,phi;chicago,ce1141,chi;toronto,ce1141,tor', nb)
       ];
 
       function decorate() {
@@ -930,7 +930,7 @@
         NBA = 'basketball/nba/';
       const get = async u => {
         const r = await fetch(API + u, {
-          cache: 'no-store'
+          cache: 'no-store', signal: AbortSignal.timeout(10000)
         });
         if (!r.ok) throw Error(r.status);
         return r.json()
@@ -938,6 +938,7 @@
       const e = s => String(s ?? '').replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
       const val = s => e(s?.displayValue ?? s ?? '');
       const date = d => new Date(d).toLocaleString('fr-FR', {
+        timeZone: 'Europe/Paris',
         weekday: 'long',
         day: 'numeric',
         month: 'long',
@@ -1002,6 +1003,7 @@
       }
       async function spurs() {
         const [sc, st] = await Promise.all([get(`site/v2/sports/${NBA}teams/24/schedule`), get(`v2/sports/${NBA}standings`)]);
+        window.classementNBA = st;
         const [last, next] = split(sc.events);
         const sum = last && await get(`site/v2/sports/${NBA}summary?event=${last.id}`);
         let html = match('Dernier match', last, true) + (sum ? quarts(sum.header.competitions[0].competitors) : '') + match('Prochain match', next);
@@ -1039,12 +1041,14 @@
         b.textContent = 'Actualisation…';
         await Promise.all([
           [0, rugby],
+          [1, elan],
           [2, spurs]
         ].map(async ([i, f]) => {
           const s = document.querySelectorAll('section')[i],
             title = s.querySelector('h2').outerHTML;
           try {
             const h = await f();
+            if (h === null) return;
             s.innerHTML = title + h;
             decorate()
           } catch (err) {
@@ -1055,7 +1059,6 @@
         b.textContent = 'Actualiser';
       }
       document.getElementById('go').onclick = refresh;
-      refresh();
     </script>
     <style>
       header {
@@ -2395,4 +2398,391 @@ ${T2(446,207,34,jour||'','#fff',250,'start',false)}${heure?T2(490,244,34,heure,'
   /* Actualiser : icône blanche fournie, sans fond */
   header button#go { background: transparent !important; border: 0 !important; box-shadow: none !important; }
   header button#go::before { background: url("data:image/png;base64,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") center / contain no-repeat !important; filter: drop-shadow(0 0 3px #000a); }
+</style>
+<style>
+  #maj { position:absolute; left:8px; bottom:8px; color:#fff; font-size:.75rem; text-shadow:0 0 4px #000,0 0 2px #000; }
+  .forme { display:flex; gap:3px; margin-top:3px; }
+  .forme i { width:8px; height:8px; border-radius:50%; background:#e5484d; }
+  .forme i.v { background:#2fbf71; } .forme i.n { background:#999; }
+</style>
+<script>
+(() => {
+  // Chaînes vérifiées le 02/01/2027, clé = section:mois-jour
+  const TV = { '0:1-2':'Canal+ Sport', '2:1-14':'Prime Video', '2:1-17':'Prime Video' };
+  // Matchs de l'Élan diffusés gratuitement par L'Équipe : ajouter 'mois-jour', ex. '1-9'
+  const GRATUIT = [];
+  GRATUIT.forEach(d => TV['1:' + d] = 'DAZN L’Équipe');
+  const TVDEF = ['Canal+', 'DAZN', 'beIN/Prime'];
+  const MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  const NS = 'http://www.w3.org/2000/svg';
+  const paris = (y, mo, j, h, mi) => {
+    const u = Date.UTC(y, mo, j, h, mi);
+    const v = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone:'Europe/Paris', hourCycle:'h23', year:'numeric', month:'numeric', day:'numeric', hour:'numeric', minute:'numeric'}).formatToParts(u).map(x => [x.type, +x.value]));
+    return new Date(2*u - Date.UTC(v.year, v.month-1, v.day, v.hour, v.minute));
+  };
+  const jourParis = d => Date.parse(new Date(d).toLocaleDateString('en-CA', {timeZone:'Europe/Paris'}));
+  const quand = s => {
+    const d = s.match(new RegExp('(\\d{1,2})(?:er)?\\s+(' + MOIS.join('|') + ')', 'i'));
+    if (!d) return null;
+    const h = s.match(/(\d{1,2})\s*[h:](\d{2})/), now = new Date(), mo = MOIS.indexOf(d[2].toLowerCase());
+    const t = [-1,0,1].map(k => paris(now.getFullYear()+k, mo, +d[1], h?+h[1]:12, h?+h[2]:0)).sort((a,b) => Math.abs(a-now)-Math.abs(b-now))[0];
+    return { t, heure: !!h };
+  };
+  const reste = ({t,heure}) => {
+    const now = new Date(), ms = t - now;
+    const jours = Math.round((jourParis(t) - jourParis(now)) / 864e5);
+    if (!heure) return jours > 0 ? 'J-' + jours : jours === 0 ? "Aujourd'hui" : 'Match passé';
+    if (ms <= 0) return ms > -108e5 ? 'En cours' : 'Match passé';
+    const m = Math.ceil(ms/6e4), j = Math.floor(m/1440), h = Math.floor(m%1440/60);
+    return 'Dans ' + (j ? j+' j '+h+' h' : h ? h+' h '+(m%60)+' min' : m+' min');
+  };
+  const txt = (svg, x, y, taille, s, couleur, max) => {
+    const t = document.createElementNS(NS, 'text');
+    Object.entries({x, y, 'font-size':taille, fill:couleur, 'text-anchor':'middle'}).forEach(([k,v]) => t.setAttribute(k,v));
+    t.textContent = s;
+    if (s.length * taille * .5 > max) { t.setAttribute('textLength', max); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+    svg.append(t); return t;
+  };
+  const LOGOS = {
+    'DAZN L’Équipe':['DAZN_LOGO_SVG.svg', 'Logo-lequipe.svg'],
+    'Canal+ Sport':['Logo_Canal%2B_Sport_2013.svg'], 'Canal+':['Logo_Canal%2B_1995.svg'], 'DAZN':['DAZN_LOGO_SVG.svg'],
+    'Prime Video':['Amazon_Prime_Video_logo.svg'], 'beIN/Prime':['BeIN_Sports_logo_2017_(black).svg', 'Amazon_Prime_Video_logo.svg']
+  };
+  // Les logos remplacent le nom seulement s'ils sont tous chargés, sinon le texte reste
+  function poserLogos(svg, chaine, texte) {
+    const urls = (LOGOS[chaine] || []).map(f => (f.startsWith('https:') ? f : 'https://commons.wikimedia.org/wiki/Special:FilePath/' + f) + '?width=400');
+    if (!urls.length) return;
+    Promise.all(urls.map(u => new Promise((ok, non) => { const i = new Image(); i.onload = () => ok(u); i.onerror = non; i.src = u; }))).then(() => {
+      const L = urls.length > 1 ? 146 : 220, x0 = 550 - (urls.length * L + (urls.length - 1) * 8) / 2;
+      urls.forEach((u, k) => {
+        const img = document.createElementNS(NS, 'image'), x = x0 + k * (L + 8);
+        Object.entries({x:x+12, y:84, width:L-24, height:68, href:u}).forEach(([n,v]) => img.setAttribute(n,v));
+        // logos sombres passés en blanc (pas Canal+ ni DAZN, qui ont leur propre fond)
+        if (!u.includes('DAZN') && !u.includes('lequipe') && !u.includes('Canal')) img.style.filter = 'brightness(0) invert(1)';
+        svg.append(img);
+      });
+      texte.remove();
+    }).catch(() => {});
+  }
+
+  function affiches() {
+    document.querySelectorAll('section').forEach((sec, i) => sec.querySelectorAll('.m:not(.last)').forEach(m => {
+      const svg = m.querySelector(':scope>.aff'), src = m.querySelector('.mid .d');
+      if (!svg || !src || svg.dataset.ok) return;
+      const q = quand(src.textContent);
+      if (!q) return;
+      svg.dataset.ok = 1;
+      [...svg.querySelectorAll('text')].find(t => t.textContent === 'VS')?.remove();
+      const date = q.t.toLocaleDateString('fr-FR', {timeZone:'Europe/Paris', weekday:'short', day:'numeric', month:'short'}).toUpperCase();
+      const h = q.heure ? ' · ' + q.t.toLocaleTimeString('fr-FR', {timeZone:'Europe/Paris', hour:'2-digit', minute:'2-digit'}) : '';
+      const c = txt(svg, 550, 58, 36, reste(q), '#ffd400', 300);
+      c.classList.add('cr'); c.dataset.t = +q.t; c.dataset.h = q.heure ? 1 : '';
+      const chaine = TV[i+':'+new Date(jourParis(q.t)).toISOString().slice(5,10).split('-').map(Number).join('-')] || TVDEF[i];
+      poserLogos(svg, chaine, txt(svg, 550, 138, 64, chaine.toUpperCase(), '#fff', 300));
+      svg.setAttribute('aria-label', svg.getAttribute('aria-label') + ', ' + date + h + ', ' + chaine);
+    }));
+  }
+  setInterval(() => document.querySelectorAll('svg:not(.direct) .cr').forEach(c => c.textContent = reste({t:new Date(+c.dataset.t), heure:!!c.dataset.h})), 30000);
+
+  const formes = {};
+  // Résultats relevés le 02/01/2027, du plus ancien au plus récent (Top 14 : J9-J13 ; Betclic : après J14)
+  const RELEVE = {
+    0: 'Pau:vdvvv;Toulouse:vdvdv;Montpellier:vdvdv;Bordeaux:dvddv;Lyon:dvvvd;Toulon:vdvdd;Bayonne:dvdvd;Clermont:dvvvd;Français:dndvv;La Rochelle:vvddd;Racing:vvdvd;Perpignan:ddddv;Vannes:vnvdv;Castres:dddvd',
+    1: 'Paris:vvvvv;Le Mans:vvdvv;Nanterre:vvvdv;Dijon:dvdvv;Roanne:dvvdv;ASVEL:vdvdd;Strasbourg:vddvv;Chalon:ddddv;Cholet:vdvvd;Limoges:vddvv;Nancy:vvddd;Bourg:vvddd;Pau:ddvvd;Gravelines:vvddv;Boulazac:ddvdd;Quentin:ddvdd'
+  };
+  function pastilles() {
+    [0, 1, 2].forEach(i => {
+      const jeux = formes[i] || [], fixe = (RELEVE[i] || '').split(';').map(x => x.split(':'));
+      const sec = document.querySelectorAll('section')[i];
+      sec.querySelectorAll('td:nth-child(2)').forEach(td => {
+        const club = CLUBS[i].find(c => c[0].test(td.textContent));
+        if (!club || td.closest('table.per') || !td.closest('table').textContent.includes('#')) return;
+        let res = jeux.flatMap(g => {
+          const moi = g.c.find(x => club[0].test(x.n));
+          if (!moi) return [];
+          const autre = g.c.find(x => x !== moi);
+          return [moi.s > autre.s ? 'v' : moi.s < autre.s ? 'd' : 'n'];
+        }).slice(-5);
+        // à défaut de 5 résultats en ligne, on garde le relevé
+        const sauve = fixe.find(([nom]) => nom && club[0].test(nom));
+        if (res.length < 5 && sauve) res = [...sauve[1]];
+        if (i === 1 && window.suiteElan && /pau/i.test(td.textContent)) res = [...('ddvvd' + window.suiteElan).slice(-5)];
+        if (!res.length) return;
+        const ancien = td.querySelector('.forme');
+        if (ancien?.dataset.r === res.join('')) return;
+        ancien?.remove();
+        const d = document.createElement('div');
+        d.className = 'forme';
+        d.dataset.r = res.join('');
+        d.title = '5 derniers matchs, le plus récent à droite';
+        res.forEach(r => { const p = document.createElement('i'); p.className = r; d.append(p); });
+        td.append(d);
+      });
+    });
+  }
+  async function chargerFormes() {
+    const jour = n => new Date(Date.now() + n*864e5).toISOString().slice(0,10).replace(/-/g,'');
+    await Promise.all([[0, RUG, 75]].map(async ([i, sport, n]) => {
+      try {
+        const sb = await get(`site/v2/sports/${sport}scoreboard?dates=${jour(-n)}-${jour(0)}&limit=1000`);
+        formes[i] = sb.events.filter(x => state(x) === 'post').sort((a,b) => new Date(a.date)-new Date(b.date))
+          .map(x => ({ c: x.competitions[0].competitors.map(c => ({ n:c.team.displayName, s:+(c.score?.value ?? c.score) })) }));
+      } catch (err) { console.error(err); }
+    }));
+    pastilles();
+    await chargerNBA();
+  }
+  // NBA : calendrier de chaque équipe de l'Ouest (même service que celui des Spurs)
+  async function chargerNBA() {
+    try {
+      const st = await get(`v2/sports/${NBA}standings`);
+      const toutes = st.children.flatMap(c => c.standings.entries);
+      const matchs = new Map();
+      await Promise.allSettled(toutes.map(async x => {
+        const sc = await get(`site/v2/sports/${NBA}teams/${x.team.id}/schedule`);
+        sc.events.filter(ev => state(ev) === 'post').forEach(ev => matchs.set(ev.id, ev));
+      }));
+      formes[2] = [...matchs.values()].sort((a,b) => new Date(a.date)-new Date(b.date))
+        .map(x => ({ c: x.competitions[0].competitors.map(c => ({ n:c.team.displayName, s:+(c.score?.value ?? c.score) })) }));
+      pastilles();
+    } catch (err) { console.error(err); }
+  }
+
+  const maj = document.createElement('span');
+  maj.id = 'maj';
+  maj.textContent = 'Pas encore actualisé';
+  document.querySelector('header').append(maj);
+
+  const precedent = decorate;
+  decorate = () => {
+    precedent(); affiches(); pastilles();
+    // decorate n'est rappelé qu'après une actualisation réussie
+    maj.textContent = 'Mis à jour le ' + new Date().toLocaleString('fr-FR', {timeZone:'Europe/Paris', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
+  };
+  affiches();
+  pastilles();
+  chargerFormes();
+  document.getElementById('go').addEventListener('click', chargerFormes);
+})();
+</script>
+
+<style>
+  .cal { display:block; margin:8px auto 0; min-height:44px; padding:8px 20px; border:1px solid var(--k); border-radius:22px; background:var(--c); color:var(--x); font-weight:700; cursor:pointer }
+  .info { margin:6px 4px; font-size:.85rem; color:var(--g) }
+  svg.direct image[y="84"], svg.direct text[font-size="64"] { display:none }
+</style>
+<script>
+// ---- Élan : TheSportsDB (clé gratuite) ----
+const TSDB = 'https://www.thesportsdb.com/api/v1/json/123/', ID_ELAN = '135248';
+// Matchs connus (9, 16, 22, 29 janvier et 6 février), suivis un par un
+const MATCHS_ELAN = ['2599356', '2599358', '2599369', '2599379', '2599388'];
+const tsdb = async u => {
+  const r = await fetch(TSDB + u, { cache: 'no-store', signal: AbortSignal.timeout(10000) });
+  if (!r.ok) throw Error(r.status);
+  const j = await r.json();
+  return j.events || j.results || [];
+};
+const heureUTC = x => new Date((x.strTimestamp || x.dateEvent + 'T' + x.strTime).replace(/(\+00:00|Z)?$/, 'Z'));
+const fini = x => x.intHomeScore != null && x.intHomeScore !== '' && (/^(FT|AOT|Match Finished)$/i.test(x.strStatus || '') || Date.now() - heureUTC(x) > 108e5);
+
+async function elan() {
+  const s = document.querySelectorAll('section')[1];
+  const reponses = await Promise.allSettled([...MATCHS_ELAN.map(id => tsdb('lookupevent.php?id=' + id)), tsdb('eventsnext.php?id=' + ID_ELAN), tsdb('eventslast.php?id=' + ID_ELAN)]);
+  s.querySelector('.panne')?.remove();
+  if (reponses.every(r => r.status === 'rejected')) {
+    s.querySelector('h2').insertAdjacentHTML('afterend', '<p class="info panne">Élan non actualisé : source injoignable. Réessayez dans une minute.</p>');
+    return null;
+  }
+  const tous = new Map();
+  reponses.flatMap(r => r.value || []).filter(x => [x.idHomeTeam, x.idAwayTeam].includes(ID_ELAN)).forEach(x => tous.set(x.idEvent, x));
+  const liste = [...tous.values()].sort((a, b) => heureUTC(a) - heureUTC(b));
+  const joues = liste.filter(x => fini(x) && heureUTC(x) > Date.parse('2026-12-28'));
+  if (!joues.length) return null; // rien de neuf : la section actuelle reste
+  const dernier = joues[joues.length - 1];
+  const suivant = liste.find(x => !fini(x) && Date.now() - heureUTC(x) < 108e5);
+
+  const table = [...s.querySelectorAll('table')].find(t => t.textContent.includes('V-D')).cloneNode(true);
+  table.querySelectorAll('.mini,.forme').forEach(x => x.remove());
+  const noms = [...table.querySelectorAll('td:nth-child(2)')].map(td => td.textContent);
+  const nom = brut => {
+    const n = brut.replace(/villeurbanne/i, 'ASVEL').replace(/élan b.*|.*pau.*/i, 'Pau');
+    const c = CLUBS[1].find(c => c[0].test(n));
+    return (c && noms.find(x => c[0].test(x))) || brut;
+  };
+  const conv = x => x && {
+    date: heureUTC(x),
+    competitions: [{ competitors: ['Home', 'Away'].map(k => {
+      const n = nom(x['str' + k + 'Team']);
+      return { homeAway: k.toLowerCase(), score: x['int' + k + 'Score'], team: { displayName: n, abbreviation: /^Pau/.test(n) ? 'EBPLO' : n.slice(0, 3).toUpperCase() } };
+    }) }]
+  };
+  let v = 4, d = 10;
+  window.suiteElan = joues.map(x => {
+    const dom = x.idHomeTeam === ID_ELAN, gagne = (+x.intHomeScore > +x.intAwayScore) === dom;
+    gagne ? v++ : d++;
+    return gagne ? 'v' : 'd';
+  }).join('');
+  table.querySelector('.me td:last-child').textContent = v + '-' + d;
+  FIXE[1] = []; // les « autres résultats » de la 14e journée sont périmés
+  return match('Dernier match', conv(dernier), true) + match('Prochain match', conv(suivant)) +
+    '<h3>Classement après la 14e journée</h3><p class="info">Seuls le bilan et les pastilles de l’Élan sont actualisés. Son rang et les autres clubs datent de la 14e journée.</p><div class="s">' + table.outerHTML + '</div>';
+}
+
+// ---- Calendrier (.ics) et direct ----
+(() => {
+  const prochains = () => [...document.querySelectorAll('section')].map((sec, i) => {
+    const m = sec.querySelector('.m:not(.last)'), svg = m?.querySelector(':scope>.aff'), cr = svg?.querySelector('.cr');
+    return cr && cr.dataset.h ? { i, m, svg, cr, t: +cr.dataset.t } : null;
+  }).filter(Boolean);
+  const ics = d => new Date(d).toISOString().replace(/[-:]|\.\d{3}/g, '');
+
+  function boutons() {
+    prochains().forEach(({ i, m, svg, t }) => {
+      if (t < Date.now() || m.nextElementSibling?.matches('.cal')) return;
+      const b = document.createElement('button');
+      b.className = 'cal';
+      b.textContent = 'Ajouter au calendrier';
+      b.onclick = () => {
+        const titre = svg.getAttribute('aria-label').split(',')[0].replace(' contre ', ' - ');
+        const f = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mes equipes//FR', 'BEGIN:VEVENT',
+          'UID:' + i + '-' + t + '@mes-equipes', 'DTSTAMP:' + ics(Date.now()), 'DTSTART:' + ics(t), 'DTEND:' + ics(t + 72e5),
+          'SUMMARY:' + titre, 'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', 'DESCRIPTION:' + titre, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([f], { type: 'text/calendar;charset=utf-8' }));
+        a.download = 'match.ics';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
+      };
+      m.after(b);
+    });
+  }
+
+  // Renvoie { etat: 'in' | 'post', dom, ext, detail } ou null
+  async function score(i, t) {
+    if (i === 1) {
+      for (const id of MATCHS_ELAN.concat((await tsdb('eventsnext.php?id=' + ID_ELAN)).map(x => x.idEvent))) {
+        const x = (await tsdb('lookupevent.php?id=' + id))[0];
+        if (!x || Math.abs(heureUTC(x) - t) > 108e5) continue;
+        return { etat: fini(x) ? 'post' : 'in', dom: x.intHomeScore, ext: x.intAwayScore, detail: '' };
+      }
+      return null;
+    }
+    const j = ics(i === 2 ? t - 432e5 : t).slice(0, 8);
+    const sb = await get(`site/v2/sports/${i ? NBA : RUG}scoreboard?dates=${j}`);
+    const moi = i ? /spurs/i : /pau|paloise/i;
+    const ev = sb.events.find(x => Math.abs(new Date(x.date) - t) < 108e5 && x.competitions[0].competitors.some(c => moi.test(c.team.displayName)));
+    if (!ev) return null;
+    const [h, a] = comps(ev.competitions[0].competitors);
+    return { etat: state(ev), dom: val(h.score), ext: val(a.score), detail: (ev.competitions[0].status || ev.status)?.displayClock || '' };
+  }
+
+  let occupe = false;
+  const termines = new Set();
+  async function direct() {
+    if (occupe || document.hidden) return;
+    occupe = true;
+    for (const { i, svg, cr, t } of prochains()) {
+      // fenêtre : du coup d'envoi à 4 h après
+      if (Date.now() < t || Date.now() - t > 144e5 || termines.has(i + ':' + t)) continue;
+      try {
+        const r = await score(i, t);
+        if (!r) continue;
+        if (r.etat === 'post') {
+          const go = document.getElementById('go');
+          if (!go.disabled) { termines.add(i + ':' + t); go.click(); }
+        } else if (r.etat === 'in' && r.dom != null && r.dom !== '') {
+          svg.classList.add('direct');
+          cr.textContent = '● En direct' + (r.detail && r.detail !== '0.0' ? ' ' + r.detail : '');
+          cr.setAttribute('fill', '#ff5a5f');
+          let sc = svg.querySelector('.sd');
+          if (!sc) {
+            sc = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            Object.entries({ class: 'sd', x: 550, y: 145, 'font-size': 104, fill: '#fff', 'text-anchor': 'middle' }).forEach(([k, v]) => sc.setAttribute(k, v));
+            svg.append(sc);
+          }
+          sc.textContent = r.dom + ' - ' + r.ext;
+          svg.setAttribute('aria-label', svg.getAttribute('aria-label').split(', en direct')[0] + ', en direct ' + sc.textContent);
+        }
+      } catch (err) { console.error(err); }
+    }
+    occupe = false;
+  }
+
+  const avantExtras = decorate;
+  decorate = () => { avantExtras(); boutons(); direct(); };
+  boutons();
+  direct();
+  setInterval(direct, 60000);
+  document.addEventListener('visibilitychange', direct);
+})();
+// premier chargement, une fois tout le code défini
+refresh();
+</script>
+<style>
+  /* Zones du Top 14 : la ligne 1 du tableau est l'en-tête */
+  .rk tr:nth-child(3) td { border-bottom: 3px solid #4aa8ff }
+  .rk tr:nth-child(7) td { border-bottom: 3px solid #2fbf71 }
+  .rk tr:nth-child(13) td { border-bottom: 3px solid #ffb020 }
+  .rk tr:nth-child(14) td { border-bottom: 3px solid #e5484d }
+  .s:has(> .rk)::after {
+    content: "1er et 2e : directement en demi-finale (trait bleu)\A 3e au 6e : barrage pour les demies (trait vert)\A 13e : barrage contre un club de Pro D2 (sous le trait orange)\A 14e : relégation directe (sous le trait rouge)";
+    display: block; white-space: pre-line; padding: 8px 4px; font-size: .85rem; color: var(--g)
+  }
+</style>
+<style>
+  /* Zones de la Betclic Élite : seul le classement contient la ligne .me */
+  main section:nth-child(2) table:has(.me) tr:nth-child(7) td { border-bottom: 3px solid #4aa8ff }
+  main section:nth-child(2) table:has(.me) tr:nth-child(11) td { border-bottom: 3px solid #2fbf71 }
+  main section:nth-child(2) table:has(.me) tr:nth-child(15) td { border-bottom: 3px solid #ffb020 }
+  main section:nth-child(2) table:has(.me) tr:nth-child(16) td { border-bottom: 3px solid #e5484d }
+  main section:nth-child(2) .s:has(.me)::after {
+    content: "1er au 6e : directement en playoffs (trait bleu)\A 7e au 10e : play-in (trait vert)\A 15e : playoffs d’accession avec des clubs d’Élite 2 (sous le trait orange)\A 16e : relégation directe (sous le trait rouge)";
+    display: block; white-space: pre-line; padding: 8px 4px; font-size: .85rem; color: var(--g)
+  }
+</style>
+<style>
+  .conf { display:flex; gap:8px; margin:26px 0 0 }
+  .conf button { flex:1; min-height:44px; border:1px solid var(--k); border-radius:22px; background:var(--c); color:var(--x); font-weight:700; cursor:pointer }
+  .conf button[aria-pressed="true"] { background:var(--k); color:var(--on) }
+  .conf + h3 { margin-top:12px }
+  [hidden] { display:none !important }
+</style>
+<script>
+(() => {
+  let choix = 'Ouest';
+  const sec = document.querySelectorAll('section')[2];
+  const afficher = () => {
+    sec.querySelectorAll('.conf button').forEach(b => b.setAttribute('aria-pressed', b.textContent === choix));
+    sec.querySelectorAll('[data-conf]').forEach(x => x.hidden = x.dataset.conf !== choix);
+  };
+  function conferences() {
+    const titre = [...sec.querySelectorAll('h3')].find(h => h.textContent === 'Conférence Ouest');
+    if (!titre) return;
+    const ouest = titre.nextElementSibling;
+    if (!sec.querySelector('.conf')) {
+      titre.insertAdjacentHTML('beforebegin', '<div class="conf"><button>Ouest</button><button>Est</button></div>');
+      titre.dataset.conf = ouest.dataset.conf = 'Ouest';
+      ouest.insertAdjacentHTML('afterend', '<h3 data-conf="Est">Conférence Est</h3><div data-conf="Est"><p class="info">Classement Est pas encore chargé. Touchez Actualiser.</p></div>');
+      sec.querySelectorAll('.conf button').forEach(b => b.onclick = () => { choix = b.textContent; afficher(); });
+    }
+    const est = window.classementNBA?.children.find(c => /east/i.test(c.name));
+    const bloc = sec.querySelector('div[data-conf="Est"]');
+    if (est && !bloc.querySelector('table')) {
+      const lignes = [...est.standings.entries].sort((a, b) => stat(b, 'winPercent') - stat(a, 'winPercent'));
+      bloc.innerHTML = table(['#', 'Équipe', 'V-D'], lignes.map((x, i) => ({ v: [i + 1, x.team.displayName, stat(x, 'wins') + '-' + stat(x, 'losses')] })));
+    }
+    afficher();
+  }
+  const avantConf = decorate;
+  decorate = () => { conferences(); avantConf(); };
+  conferences();
+})();
+</script>
+<style>
+  section:nth-child(3) div[data-conf] tr:nth-child(7) td { border-bottom: 3px solid #4aa8ff }
+  section:nth-child(3) div[data-conf] tr:nth-child(11) td { border-bottom: 3px solid #2fbf71 }
+  section:nth-child(3) div[data-conf]:has(table)::after {
+    content: "1er au 6e : directement en playoffs (trait bleu)\A 7e au 10e : play-in (trait vert)";
+    display: block; white-space: pre-line; padding: 8px 4px; font-size: .85rem; color: var(--g)
+  }
 </style>
